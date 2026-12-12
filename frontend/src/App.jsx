@@ -55,6 +55,13 @@ export default function App() {
     setMessage(`Server returned HTTP ${res.status}`);
   };
 
+  const testJsError = () => {
+    setMessage("Triggered unhandled JS error (check Loki)");
+    setTimeout(() => {
+      throw new Error("Simulated unhandled frontend JS error");
+    }, 0);
+  };
+
   return (
     <div style={{ maxWidth: 540, margin: "40px auto", fontFamily: "sans-serif" }}>
       <h2>Task Manager</h2>
@@ -76,6 +83,7 @@ export default function App() {
       <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
         <button onClick={testSlow}>Test Slow Endpoint</button>
         <button onClick={testError}>Test 500 Error</button>
+        <button onClick={testJsError}>Test Unhandled JS Error</button>
       </div>
 
       {message && <p style={{ color: "#444" }}>{message}</p>}
